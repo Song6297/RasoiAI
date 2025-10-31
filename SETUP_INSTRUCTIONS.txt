@@ -1,0 +1,60 @@
+🚀 AI RECIPE GENERATOR - SETUP INSTRUCTIONS
+============================================
+
+✅ YOUR APP IS READY! Just follow these 3 simple steps:
+
+STEP 1: Get Your FREE Hugging Face API Key
+-------------------------------------------
+1. Go to: https://huggingface.co/settings/tokens
+2. Sign up for FREE (no credit card needed!)
+3. Click "New token"
+4. Name: "Recipe Generator"
+5. Role: Select "read"
+6. Click "Generate token"
+7. COPY the token (it starts with "hf_")
+
+STEP 2: Add Your API Key
+-------------------------
+1. Open the file: script.js
+2. Find line 14 (near the top)
+3. Replace this:
+   const HF_API_KEY = 'hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+   
+   With your actual token:
+   const HF_API_KEY = 'hf_YOUR_ACTUAL_TOKEN_HERE';
+
+4. Save the file (Ctrl+S)
+
+STEP 3: Run the App
+-------------------
+1. Double-click "index.html" to open in your browser
+2. Add ingredients (e.g., "tomatoes, spinach, rice")
+3. Select preferences (optional)
+4. Click "Generate Recipe"
+5. Enjoy! 🎉
+
+TROUBLESHOOTING
+---------------
+❌ If you see "API error":
+   - Make sure you replaced the API key in script.js
+   - Check that your token starts with "hf_"
+   - Refresh the browser page (F5)
+
+❌ If nothing happens:
+   - Open browser console (F12)
+   - Check for error messages
+   - Make sure all files are in the same folder
+
+ALTERNATIVE: Use Without API Key (Demo Mode)
+---------------------------------------------
+If you want to test the UI without getting an API key:
+- Just open index.html
+- The interface will work
+- You'll need the API key for actual recipe generation
+
+NEED HELP?
+----------
+- Hugging Face Docs: https://huggingface.co/docs/api-inference
+- Check README.md for more details
+
+That's it! Your AI Recipe Generator is ready to use! 🍽️

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#D4A574">
+    <title>🍳 Rasoi - Your Complete Kitchen Companion</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">🍳 Rasoi</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-icon="🏠">Home</a></li>
+                <li><a href="#ai-generator" class="nav-link" data-icon="🤖">AI</a></li>
+                <li><a href="#recipes" class="nav-link" data-icon="📖">Recipes</a></li>
+                <li><a href="#indian" class="nav-link" data-icon="🍛">Indian</a></li>
+                <li><a href="#south-indian" class="nav-link" data-icon="🥘">South</a></li>
+                <li><a href="#zero-waste" class="nav-link" data-icon="♻️">Waste</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Rasoi</h1>
+                <p class="hero-subtitle">Your Complete Kitchen Companion</p>
+                <p class="hero-description">Discover 20+ authentic recipes, 8 zero-waste recipes, cooking techniques, nutritional insights, and sustainable kitchen practices</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">28+</span>
+                        <span class="stat-label">Recipes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Zero Waste</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Authentic</span>
+                    </div>
+                </div>
+                <a href="#recipes" class="hero-cta">Explore Recipes</a>
+            </div>
+        </section>
+
+        <!-- AI Recipe Generator Section -->
+        <section id="ai-generator" class="section section-alt">
+            <div class="section-header">
+                <h2 class="section-title-main">🤖 AI Recipe Generator</h2>
+                <p class="section-subtitle">Create custom recipes from your ingredients using AI</p>
+            </div>
+
+            <div class="ai-generator-container">
+                <div class="ai-generator-content" id="aiGeneratorContent">
+                    <div class="generator-grid">
+                        <div class="generator-input">
+                            <div class="card">
+                                <h3 class="card-title">Your Ingredients</h3>
+                                <div class="input-group">
+                                    <input type="text" id="ingredientsInput" placeholder="e.g., tomatoes, rice, chicken" class="input-field">
+                                    <button id="addIngredientBtn" class="btn-add">Add</button>
+                                </div>
+                                <div id="ingredientTags" class="ingredient-tags"></div>
+                            </div>
+
+                            <div class="card">
+                                <h3 class="card-title">Dietary Preferences</h3>
+                                <div class="preferences-list">
+                                    <label class="preference-item">
+                                        <input type="checkbox" id="vegetarian" value="vegetarian">
+                                        <span>Vegetarian</span>
+                                    </label>
+                                    <label class="preference-item">
+                                        <input type="checkbox" id="vegan" value="vegan">
+                                        <span>Vegan</span>
+                                    </label>
+                                    <label class="preference-item">
+                                        <input type="checkbox" id="lowCalorie" value="low-calorie">
+                                        <span>Low Calorie</span>
+                                    </label>
+                                    <label class="preference-item">
+                                        <input type="checkbox" id="highProtein" value="high-protein">
+                                        <span>High Protein</span>
+                                    </label>
+                                    <label class="preference-item">
+                                        <input type="checkbox" id="glutenFree" value="gluten-free">
+                                        <span>Gluten Free</span>
+                                    </label>
+                                    <label class="preference-item">
+                                        <input type="checkbox" id="keto" value="keto">
+                                        <span>Keto</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button id="generateBtn" class="btn-primary">Generate Recipe with AI</button>
+                        </div>
+
+                        <div class="generator-output">
+                            <div class="card result-card" id="resultsSection" style="display: none;">
+                                <div class="loading" id="loadingSpinner">
+                                    <div class="spinner"></div>
+                                    <p>AI is creating your recipe...</p>
+                                </div>
+                                <div id="recipeResult" class="recipe-result"></div>
+                            </div>
+                            <div class="placeholder-card" id="placeholderCard">
+                                <div class="placeholder-content">
+                                    <h3>Your AI Recipe Will Appear Here</h3>
+                                    <p>Add ingredients and preferences, then click generate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section id="recipes" class="section">
+            <div class="section-header">
+                <h2 class="section-title-main">Recipe Collection</h2>
+                <p class="section-subtitle">Browse our curated collection of authentic recipes</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Recipes</button>
+                <button class="filter-btn" data-filter="vegetarian">Vegetarian</button>
+                <button class="filter-btn" data-filter="non-veg">Non-Veg</button>
+                <button class="filter-btn" data-filter="quick">Quick (< 30 min)</button>
+                <button class="filter-btn" data-filter="healthy">Healthy</button>
+            </div>
+
+            <div class="recipe-grid" id="recipeLibrary"></div>
+        </section>
+
+        <!-- Indian Recipes Section -->
+        <section id="indian" class="section section-alt">
+            <div class="section-header">
+                <h2 class="section-title-main">North Indian Delights</h2>
+                <p class="section-subtitle">Traditional recipes from across India</p>
+            </div>
+            <div class="recipe-grid" id="indianRecipes"></div>
+        </section>
+
+        <!-- South Indian Recipes Section -->
+        <section id="south-indian" class="section">
+            <div class="section-header">
+                <h2 class="section-title-main">South Indian Specialties</h2>
+                <p class="section-subtitle">Authentic flavors from the South</p>
+            </div>
+            <div class="recipe-grid" id="southIndianRecipes"></div>
+        </section>
+
+        <!-- Zero Waste Recipes Section -->
+        <section id="zero-waste" class="section section-alt">
+            <div class="section-header">
+                <h2 class="section-title-main">♻️ Zero Waste Recipes</h2>
+                <p class="section-subtitle">Creative recipes using kitchen scraps and leftovers</p>
+            </div>
+            <div class="recipe-grid" id="wasteRecipes"></div>
+        </section>
+
+        <!-- Kitchen Tips Section -->
+        <section id="tips" class="section">
+            <div class="section-header">
+                <h2 class="section-title-main">Kitchen Wisdom</h2>
+                <p class="section-subtitle">Essential tips, techniques, and hacks</p>
+            </div>
+            <div class="tips-grid" id="kitchenTips"></div>
+        </section>
+
+        <!-- Waste Management Section -->
+        <section id="waste" class="section">
+            <div class="section-header">
+                <h2 class="section-title-main">Kitchen Waste Management</h2>
+                <p class="section-subtitle">Sustainable practices for a greener kitchen</p>
+            </div>
+
+            <div class="waste-grid" id="wasteManagement"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Rasoi</h3>
+                    <p>Your complete kitchen companion for authentic recipes and sustainable cooking</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#recipes">All Recipes</a></li>
+                        <li><a href="#indian">Indian Cuisine</a></li>
+                        <li><a href="#south-indian">South Indian</a></li>
+                        <li><a href="#tips">Kitchen Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#waste">Waste Management</a></li>
+                        <li><a href="#tips">Cooking Techniques</a></li>
+                        <li>Meal Planning</li>
+                        <li>Nutrition Guide</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Rasoi. Crafted with love for home cooks everywhere.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
